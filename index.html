@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practico 7</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="card-container">
+        <h2>Ejercicio 07: Menú de Opciones</h2>
+        <p class="p1">Simula un sistema con operaciones CRUD</p>
+        
+        <div class="instructions">
+            <h3>Instrucciones</h3>
+            <p>Selecciona una opción del menú desplegable y haz clic en "Ejecutar".</p>
+            <p>El sistema usará una estructura <code>switch</code> para identificar qué opción elegiste y mostrará un mensaje personalizado con un icono y color distintivo.</p>
+            <p>Opciones: INS (Insertar), DEL (Eliminar), UPD (Actualizar), LST (Listar), END (Finalizar).</p>
+        </div>
+
+        <div class="menu-container">
+            <select id="opcionMenu">
+                <option value="INS">INSERTAR (INS)</option>
+                <option value="DEL">ELIMINAR (DEL)</option>
+                <option value="UPD">ACTUALIZAR (UPD)</option>
+                <option value="LST">LISTAR (LST)</option>
+                <option value="END">FINALIZAR (END)</option>
+            </select>
+            <button id="ejecutarBtn">¡Ejecutar Opción!</button>
+        </div>
+        
+        <div id="resultBox" class="result-box">
+            <p id="mensaje">Selecciona una opción y haz clic en "Ejecutar".</p>
+        </div>
+    </div>
+
+    <script>const opcionMenu = document.getElementById('opcionMenu');
+    const ejecutarBtn = document.getElementById('ejecutarBtn');
+    const resultBox = document.getElementById('resultBox');
+    const mensajeElemento = document.getElementById('mensaje');
+
+    ejecutarBtn.addEventListener('click', ejecutarOpcion);
+
+    function ejecutarOpcion() {
+        const opcion = opcionMenu.value;
+        resultBox.className = 'result-box';
+
+        
+        // Usar la estructura switch para manejar los casos
+        switch (opcion) {
+            case 'INS':
+                mensajeElemento.textContent = "Seleccionó la opción: INSERTAR.";
+                resultBox.classList.add('ins');
+                break;
+            case 'DEL':
+                mensajeElemento.textContent = "Seleccionó la opción: ELIMINAR.";
+                resultBox.classList.add('del');
+                break;
+            case 'UPD':
+                mensajeElemento.textContent = "Seleccionó la opción: ACTUALIZAR.";
+                resultBox.classList.add('upd');
+                break;
+            case 'LST':
+                mensajeElemento.textContent = "Seleccionó la opción: LISTAR.";
+                resultBox.classList.add('lst');
+                break;
+            case 'END':
+                mensajeElemento.textContent = "Seleccionó la opción: FINALIZAR.";
+                resultBox.classList.add('end');
+                break;
+        }
+    }</script>
+    
+</body>
+</html>
